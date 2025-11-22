@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gadget Guru | Complete List of Repair Services</title>
+    <!-- Load Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Lucide Icons --><script type="module" src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* INSTRUCTION: To use a custom background image from another folder, replace 'none' with a relative URL. */
+        :root {
+            --custom-bg-url: url('/static/geminigga.png'); 
+            --neon-accent: #00F0FF; /* Neon Greenish-Blue */
+            --dark-bg: #0A0A0A; /* Deep Black */
+            --card-bg: #1A1A1A; /* Slightly lighter dark grey for cards */
+            --section-bg: #2C2C2C; /* Even lighter dark grey for sections like "Our Process" */
+        }
+        
+        body {
+            /* Apply the custom background image properties from the variable */
+            background-image: var(--custom-bg-url); 
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Keeps background static on scroll */
+            /* Ensures solid dark color if no image is present */
+            background-color: var(--dark-bg); 
+        }
+
+        .tech-bg-main {
+            background-color: var(--dark-bg);
+        }
+        .tech-bg-card {
+            background-color: var(--card-bg);
+        }
+        .tech-bg-section {
+            background-color: var(--section-bg);
+        }
+
+        .tech-accent-color {
+            color: var(--neon-accent);
+        }
+        .tech-accent-bg {
+            background-color: var(--neon-accent);
+        }
+        .tech-accent-border {
+            border-color: var(--neon-accent);
+        }
+        .tech-accent-ring {
+            --tw-ring-color: var(--neon-accent);
+        }
+
+        /* Custom styles for card hover effect */
+        .tech-card {
+            border: 1px solid #30363d; /* Default border color */
+            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+        }
+        .tech-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px rgba(0, 240, 255, 0.2); /* Neon glow effect on hover */
+            border-color: var(--neon-accent); /* Neon border on hover */
+        }
+
+        /* Custom scroll behavior for navigation */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="text-gray-100 font-sans">
+
+    <!-- Header & Navigation --><header class="sticky top-0 z-50 bg-opacity-95 backdrop-blur-md tech-bg-main border-b border-gray-700 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <!-- Logo/Site Name --><a href="/" class="text-3xl font-extrabold flex items-center space-x-2">
+                <span class="tech-accent-color">Gadget</span><span class="text-white">Guru</span>
+                <span data-lucide="zap" class="w-6 h-6 tech-accent-color"></span>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex space-x-8">
+                <a href="/services" class="text-white tech-accent-color border-b-2 tech-accent-border font-medium">Services</a>
+                <a href="/process" class="text-gray-300 hover:text-white hover:tech-accent-color transition duration-150">Our Process</a>
+                <a href="/why_us" class="text-gray-300 hover:text-white hover:tech-accent-color transition duration-150">Why Choose Us</a>
+                <a href="/contact" class="px-4 py-2 tech-accent-bg text-gray-900 rounded-full hover:bg-opacity-80 transition duration-150 font-medium">Contact Us</a>
+            </nav>
+
+            <!-- Mobile Menu Button (Hamburger) --><button id="mobile-menu-button" class="md:hidden p-2 rounded-md hover:bg-gray-700 focus:outline-none focus:tech-accent-ring focus:ring-2">
+                <span data-lucide="menu" class="w-6 h-6 text-gray-100"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu (Hidden by Default) --><div id="mobile-menu" class="hidden md:hidden fixed top-0 left-0 w-full h-full tech-bg-main bg-opacity-95 z-40 p-6">
+        <div class="flex justify-end">
+            <button id="mobile-menu-close" class="p-2 rounded-md hover:bg-gray-700 focus:outline-none focus:tech-accent-ring focus:ring-2">
+                <span data-lucide="x" class="w-6 h-6 text-gray-100"></span>
+            </button>
+        </div>
+        <nav class="flex flex-col space-y-4 mt-8 text-center text-xl">
+            <a href="/servicess" class="text-white tech-accent-color py-3 border-b border-gray-700 font-bold">Services</a>
+            <a href="/process" class="text-gray-300 hover:text-white hover:tech-accent-color py-3 border-b border-gray-700">Our Process</a>
+            <a href="/why_us" class="text-gray-300 hover:text-white hover:tech-accent-color py-3 border-b border-gray-700">Why Choose Us</a>
+            <a href="/contact" class="mt-6 py-3 tech-accent-bg text-gray-900 rounded-lg hover:bg-opacity-80 font-bold">Contact Us</a>
+        </nav>
+    </div>
+
+    <main class="max-w-7xl mx-auto py-12 md:py-20 px-4">
+
+        <!-- Services Hero --><header class="text-center mb-16">
+            <h1 class="text-5xl sm:text-6xl font-extrabold leading-tight tracking-tighter mb-4">
+                What We <span class="tech-accent-color">Can Fix</span> for You
+            </h1>
+            <p class="text-xl text-gray-400 max-w-3xl mx-auto">
+                Our expertise covers the full spectrum of personal and business computing issues, backed by a 90-day guarantee.
+            </p>
+        </header>
+
+        <!-- Service Categories Grid -->
+        <div class="space-y-16">
+
+            <!-- Category 1: Laptop and Portable Devices --><section id="laptop-repair" class="tech-bg-section p-8 md:p-12 rounded-2xl shadow-xl">
+                <h2 class="text-4xl font-bold mb-6 flex items-center space-x-3">
+                    <span data-lucide="laptop" class="w-8 h-8 tech-accent-color"></span>
+                    <span>Laptop & Component Repair</span>
+                </h2>
+                <p class="text-lg text-gray-400 mb-8 max-w-4xl">From MacBooks to Gaming Laptops, we handle all major brands and specific hardware failures.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Service Detail Card -->
+                    <div class="tech-card tech-bg-card p-6 rounded-xl">
+                        <span data-lucide="monitor" class="w-8 h-8 tech-accent-color mb-3"></span>
+                        <h3 class="text-xl font-semibold mb-2 text-white">Screen & Display</h3>
+                        <p class="text-gray-400">Cracked glass, black screens, dead pixels, and flickering backlight replacement.</p>
+                    </div>
+                    <!-- Service Detail Card -->
+                    <div class="tech-card tech-bg-card p-6 rounded-xl">
+                        <span data-lucide="battery-charging" class="w-8 h-8 tech-accent-color mb-3"></span>
+                        <h3 class="text-xl font-semibold mb-2 text-white">Power & Charging Port</h3>
+                        <p class="text-gray-400">Repair or replacement of charging ports (DC jack, USB-C) and internal battery servicing.</p>
+                    </div>
+                    <!-- Service Detail Card -->
+                    <div class="tech-card tech-bg-card p-6 rounded-xl">
+                        <span data-lucide="soup" class="w-8 h-8 tech-accent-color mb-3"></span>
+                        <h3 class="text-xl font-semibold mb-2 text-white">Liquid Damage Recovery</h3>
+                        <p class="text-gray-400">Advanced logic board cleaning, corrosion removal, and component-level repair after spills.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Category 2: Desktop PC & Upgrades --><section id="desktop-services" class="tech-bg-section p-8 md:p-12 rounded-2xl shadow-xl">
+                <h2 class="text-4xl font-bold mb-6 flex items-center space-x-3">
+                    <span data-lucide="tower-crane" class="w-8 h-8 tech-accent-color"></span>
+                    <span>Desktop PC Builds & Upgrades</span>
+                </h2>
+                <p class="text-lg text-gray-400 mb-8 max-w-4xl">Maximize performance with component replacement, optimization, and thermal management.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Service Detail Card -->
+                    <div class="tech-card tech-bg-card p-6 rounded-xl">
+                        <span data-lucide="cpu" class="w-8 h-8 tech-accent-color mb-3"></span>
+                        <h3 class="text-xl font-semibold mb-2 text-white">Component Diagnostics</h3>
+                        <p class="text-gray-400">Detailed testing of CPU, GPU, RAM, and PSU to pinpoint hardware bottlenecks or failures.</p>
+                    </div>
+                    <!-- Service Detail Card -->
+                    <div class="tech-card tech-bg-card p-6 rounded-xl">
+                        <span data-lucide="gauge" class="w-8 h-8 tech-accent-color mb-3"></span>
+                        <h3 class="text-xl font-semibold mb-2 text-white">Performance Upgrades</h3>
+                        <p class="text-gray-400">RAM expansion, GPU installation, and high-speed SSD integration for faster loading times.</p>
+                    </div>
+                    <!-- Service Detail Card -->
+                    <div class="tech-card tech-bg-card p-6 rounded-xl">
+                        <span data-lucide="wind" class="w-8 h-8 tech-accent-color mb-3"></span>
+                        <h3 class="text-xl font-semibold mb-2 text-white">Cooling & Thermal Services</h3>
+                        <p class="text-gray-400">Cleaning, repasting, and installation of advanced air or liquid cooling systems to prevent overheating.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Category 3: Data and Storage --><section id="data-services" class="tech-bg-section p-8 md:p-12 rounded-2xl shadow-xl">
+                <h2 class="text-4xl font-bold mb-6 flex items-center space-x-3">
+                    <span data-lucide="database" class="w-8 h-8 tech-accent-color"></span>
+                    <span>Data Recovery & Management</span>
+                </h2>
+                <p class="text-lg text-gray-400 mb-8 max-w-4xl">Protecting your valuable photos, documents, and business files from loss.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Service Detail Card -->
+                    <div class="tech-card tech-bg-card p-6 rounded-xl">
+                        <span data-lucide="hard-drive-search" class="w-8 h-8 tech-accent-color mb-3"></span>
+                        <h3 class="text-xl font-semibold mb-2 text-white">Physical Data Recovery</h3>
+                        <p class="text-gray-400">Retrieval from physically damaged hard drives (HDD) and failed solid-state drives (SSD).</p>
+                    </div>
+                    <!-- Service Detail Card -->
+                    <div class="tech-card tech-bg-card p-6 rounded-xl">
+                        <span data-lucide="refresh-cw" class="w-8 h-8 tech-accent-color mb-3"></span>
+                        <h3 class="text-xl font-semibold mb-2 text-white">Secure Data Migration</h3>
+                        <p class="text-gray-400">Seamless, secure transfer of all operating system and user data to a new drive or device.</p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Contact CTA Section --><section class="py-16 mt-20 text-center">
+            <div class="tech-accent-bg p-12 rounded-2xl shadow-2xl">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Don't See Your Issue Listed?</h2>
+                <p class="text-xl text-gray-800 mb-8">Our technicians handle complex and specialized repairs daily. Contact us to describe your problem.</p>
+                <a href="/contact" class="px-8 py-4 tech-bg-main text-white font-bold text-xl rounded-xl shadow-lg hover:bg-opacity-90 transition duration-300 inline-flex items-center space-x-2">
+                    <span data-lucide="messages-square" class="w-6 h-6"></span>
+                    <span>Get Custom Repair Quote</span>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer --><footer class="mt-20 tech-bg-main border-t border-gray-700 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-400">
+            <div class="text-xl font-extrabold mb-4">
+                <span class="tech-accent-color">Gadget</span><span class="text-white">Guru</span>
+            </div>
+            <p class="mb-6">&copy; 2024 Gadget Guru. All rights reserved. | Specializing in Laptop & PC Repair.</p>
+            
+            <!-- Social Icons (Placeholders) --><div class="flex justify-center space-x-6">
+                <a href="#" class="hover:tech-accent-color transition duration-150">
+                    <span data-lucide="instagram" class="w-6 h-6"></span>
+                </a>
+                <a href="#" class="hover:tech-accent-color transition duration-150">
+                    <span data-lucide="twitter" class="w-6 h-6"></span>
+                </a>
+                <a href="#" class="hover:tech-accent-color transition duration-150">
+                    <span data-lucide="mail" class="w-6 h-6"></span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Function to replace data-lucide attributes with SVG icons
+        lucide.createIcons();
+
+        // JavaScript for Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenuClose = document.getElementById('mobile-menu-close');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileMenuClose.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+        });
+
+        // Close menu when a link is clicked
+        mobileMenuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gadget Guru | Our Repair Process</title>
+    <!-- Load Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Lucide Icons --><script type="module" src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* INSTRUCTION: To use a custom background image from another folder, replace 'none' with a relative URL. */
+        :root {
+            --custom-bg-url: url('/static/geminigga.png'); 
+            --neon-accent: #00F0FF; /* Neon Greenish-Blue */
+            --dark-bg: #0A0A0A; /* Deep Black */
+            --card-bg: #1A1A1A; /* Slightly lighter dark grey for cards */
+            --section-bg: #2C2C2C; /* Even lighter dark grey for sections like "Our Process" */
+        }
+        
+        body {
+            /* Apply the custom background image properties from the variable */
+            background-image: var(--custom-bg-url); 
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Keeps background static on scroll */
+            /* Ensures solid dark color if no image is present */
+            background-color: var(--dark-bg); 
+        }
+
+        .tech-bg-main {
+            background-color: var(--dark-bg);
+        }
+        .tech-bg-card {
+            background-color: var(--card-bg);
+        }
+        .tech-bg-section {
+            background-color: var(--section-bg);
+        }
+
+        .tech-accent-color {
+            color: var(--neon-accent);
+        }
+        .tech-accent-bg {
+            background-color: var(--neon-accent);
+        }
+        .tech-accent-border {
+            border-color: var(--neon-accent);
+        }
+        .tech-accent-ring {
+            --tw-ring-color: var(--neon-accent);
+        }
+
+        /* Custom styles for card hover effect (used here for process steps) */
+        .tech-step-card {
+            border: 1px solid #30363d; /* Default border color */
+            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+            position: relative;
+        }
+        .tech-step-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px rgba(0, 240, 255, 0.2); /* Neon glow effect on hover */
+            border-color: var(--neon-accent); /* Neon border on hover */
+        }
+        /* Style for the step number badge */
+        .step-badge {
+            background-color: var(--neon-accent);
+            color: var(--dark-bg);
+            font-weight: bold;
+            font-size: 1.25rem;
+            width: 2.5rem;
+            height: 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            position: absolute;
+            top: -1.25rem;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 4px solid var(--dark-bg);
+        }
+
+        /* Custom scroll behavior for navigation */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="text-gray-100 font-sans">
+
+    <!-- Header & Navigation --><header class="sticky top-0 z-50 bg-opacity-95 backdrop-blur-md tech-bg-main border-b border-gray-700 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <!-- Logo/Site Name --><a href="/" class="text-3xl font-extrabold flex items-center space-x-2">
+                <span class="tech-accent-color">Gadget</span><span class="text-white">Guru</span>
+                <span data-lucide="zap" class="w-6 h-6 tech-accent-color"></span>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex space-x-8">
+                <a href="/services" class="text-gray-300 hover:text-white hover:tech-accent-color transition duration-150">Services</a>
+                <a href="#" class="text-white tech-accent-color border-b-2 tech-accent-border font-medium">Our Process</a>
+                <a href="/why_us" class="text-gray-300 hover:text-white hover:tech-accent-color transition duration-150">Why Choose Us</a>
+                <a href="/contact" class="px-4 py-2 tech-accent-bg text-gray-900 rounded-full hover:bg-opacity-80 transition duration-150 font-medium">Contact Us</a>
+            </nav>
+
+            <!-- Mobile Menu Button (Hamburger) --><button id="mobile-menu-button" class="md:hidden p-2 rounded-md hover:bg-gray-700 focus:outline-none focus:tech-accent-ring focus:ring-2">
+                <span data-lucide="menu" class="w-6 h-6 text-gray-100"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu (Hidden by Default) --><div id="mobile-menu" class="hidden md:hidden fixed top-0 left-0 w-full h-full tech-bg-main bg-opacity-95 z-40 p-6">
+        <div class="flex justify-end">
+            <button id="mobile-menu-close" class="p-2 rounded-md hover:bg-gray-700 focus:outline-none focus:tech-accent-ring focus:ring-2">
+                <span data-lucide="x" class="w-6 h-6 text-gray-100"></span>
+            </button>
+        </div>
+        <nav class="flex flex-col space-y-4 mt-8 text-center text-xl">
+            <a href="/services" class="text-gray-300 hover:text-white hover:tech-accent-color py-3 border-b border-gray-700">Services</a>
+            <a href="#" class="text-white tech-accent-color py-3 border-b border-gray-700 font-bold">Our Process</a>
+            <a href="/why_us" class="text-gray-300 hover:text-white hover:tech-accent-color py-3 border-b border-gray-700">Why Choose Us</a>
+            <a href="/contact" class="mt-6 py-3 tech-accent-bg text-gray-900 rounded-lg hover:bg-opacity-80 font-bold">Contact Us</a>
+        </nav>
+    </div>
+
+    <main class="max-w-7xl mx-auto py-12 md:py-20 px-4">
+
+        <!-- Our Process Header --><header class="text-center mb-16">
+            <h1 class="text-5xl sm:text-6xl font-extrabold leading-tight tracking-tighter mb-4">
+                Our <span class="tech-accent-color">4-Step</span> Repair Workflow
+            </h1>
+            <p class="text-xl text-gray-400 max-w-3xl mx-auto">
+                Transparency and precision define our process. We ensure you understand every step from diagnosis to device return.
+            </p>
+        </header>
+
+        <!-- Process Timeline/Steps --><div class="relative">
+            <!-- Vertical Line Timeline (Hidden on mobile, visible on desktop) -->
+            <div class="hidden md:block absolute left-1/2 transform -translate-x-1/2 w-0.5 bg-gray-700 h-full"></div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-y-20 gap-x-12">
+
+                <!-- Step 1 -->
+                <div class="flex flex-col items-center md:items-end text-center md:text-right md:pr-16 relative">
+                    <div class="tech-step-card tech-bg-card p-8 rounded-xl max-w-md w-full relative">
+                        <div class="step-badge">1</div>
+                        <span data-lucide="microscope" class="w-10 h-10 tech-accent-color mb-4 mx-auto md:mx-0"></span>
+                        <h2 class="text-2xl font-bold text-white mb-3">Free Diagnostic & Quote</h2>
+                        <p class="text-gray-400">You drop off your device, and our experts run a comprehensive diagnostic (usually within 24 hours). We identify the root cause, estimate the cost, and provide a clear, no-obligation quote before any work begins.</p>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="flex flex-col items-center md:items-start text-center md:text-left md:pl-16 relative">
+                    <div class="tech-step-card tech-bg-card p-8 rounded-xl max-w-md w-full relative">
+                        <div class="step-badge">2</div>
+                        <span data-lucide="wrench" class="w-10 h-10 tech-accent-color mb-4 mx-auto md:mx-0"></span>
+                        <h2 class="text-2xl font-bold text-white mb-3">Precision Repair & Service</h2>
+                        <p class="text-gray-400">Once approved, our certified technicians execute the repair. This may involve component-level soldering, complex software solutions, or quality parts replacement, all documented for transparency.</p>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="flex flex-col items-center md:items-end text-center md:text-right md:pr-16 relative">
+                    <div class="tech-step-card tech-bg-card p-8 rounded-xl max-w-md w-full relative">
+                        <div class="step-badge">3</div>
+                        <span data-lucide="test-tube-2" class="w-10 h-10 tech-accent-color mb-4 mx-auto md:mx-0"></span>
+                        <h2 class="text-2xl font-bold text-white mb-3">Rigorous Quality Check</h2>
+                        <p class="text-gray-400">After the repair, the device undergoes thorough stress tests and quality assurance checks to ensure stability, performance, and functionality. We only notify you when the repair is confirmed successful.</p>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="flex flex-col items-center md:items-start text-center md:text-left md:pl-16 relative">
+                    <div class="tech-step-card tech-bg-card p-8 rounded-xl max-w-md w-full relative">
+                        <div class="step-badge">4</div>
+                        <span data-lucide="package-check" class="w-10 h-10 tech-accent-color mb-4 mx-auto md:mx-0"></span>
+                        <h2 class="text-2xl font-bold text-white mb-3">Secure Device Pickup</h2>
+                        <p class="text-gray-400">Your device is ready! We review the work completed and confirm your 90-day warranty. You pay upon satisfaction and take home your device, running like new.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Secondary CTA: Start Your Repair --><section class="py-16 mt-20 text-center">
+            <div class="bg-gray-800 bg-opacity-70 p-12 rounded-2xl shadow-2xl border-2 border-gray-700">
+                <h2 class="text-4xl font-bold text-white mb-4">Ready to Start the Process?</h2>
+                <p class="text-xl text-gray-400 mb-8">Click below to book your free diagnostic session.</p>
+                <a href="/contact" class="px-10 py-4 tech-accent-bg text-gray-900 font-bold text-xl rounded-xl shadow-lg hover:bg-opacity-80 transition duration-300 transform hover:scale-105 inline-flex items-center space-x-2">
+                    <span data-lucide="calendar-check" class="w-6 h-6"></span>
+                    <span>Schedule Repair</span>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer --><footer class="mt-20 tech-bg-main border-t border-gray-700 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-400">
+            <div class="text-xl font-extrabold mb-4">
+                <span class="tech-accent-color">Gadget</span><span class="text-white">Guru</span>
+            </div>
+            <p class="mb-6">&copy; 2024 Gadget Guru. All rights reserved. | Specializing in Laptop & PC Repair.</p>
+            
+            <!-- Social Icons (Placeholders) --><div class="flex justify-center space-x-6">
+                <a href="#" class="hover:tech-accent-color transition duration-150">
+                    <span data-lucide="instagram" class="w-6 h-6"></span>
+                </a>
+                <a href="#" class="hover:tech-accent-color transition duration-150">
+                    <span data-lucide="twitter" class="w-6 h-6"></span>
+                </a>
+                <a href="#" class="hover:tech-accent-color transition duration-150">
+                    <span data-lucide="mail" class="w-6 h-6"></span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Function to replace data-lucide attributes with SVG icons
+        lucide.createIcons();
+
+        // JavaScript for Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenuClose = document.getElementById('mobile-menu-close');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileMenuClose.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+        });
+
+        // Close menu when a link is clicked
+        mobileMenuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+    </script>
+</body>
+</html>

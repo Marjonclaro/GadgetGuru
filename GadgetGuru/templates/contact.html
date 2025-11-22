@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Gadget Guru | Get a Free Diagnostic</title>
+    <!-- Load Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Lucide Icons --><script type="module" src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* INSTRUCTION: To use a custom background image with Flask, place the image in the 'static' folder. */
+        :root {
+            /* Changed path to a Flask static file path */
+            --custom-bg-url: url('/static/geminigga.png'); 
+            --neon-accent: #00F0FF; /* Neon Greenish-Blue */
+            --dark-bg: #0A0A0A; /* Deep Black */
+            --card-bg: #1A1A1A; /* Darker Card Background */
+            --section-bg: #2C2C2C; /* Section Background - not used in this file */
+        }
+        
+        body {
+            /* Apply the custom background image properties from the variable */
+            background-image: var(--custom-bg-url);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-color: var(--dark-bg); 
+            min-height: 100vh;
+        }
+
+        .tech-bg-main {
+            background-color: var(--dark-bg);
+        }
+        .tech-bg-card {
+             background-color: var(--card-bg);
+        }
+        .tech-accent-color {
+            color: var(--neon-accent);
+        }
+        .tech-accent-bg {
+            background-color: var(--neon-accent);
+        }
+        .tech-accent-ring {
+            --tw-ring-color: var(--neon-accent);
+        }
+        /* Custom Tailwind configuration for neon hover shadow */
+        .neon-shadow-hover:hover {
+            box-shadow: 0 0 20px 0 rgba(0, 240, 255, 0.4);
+        }
+
+        /* Custom scroll behavior for navigation */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="text-gray-100 font-sans">
+
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 bg-opacity-95 backdrop-blur-md tech-bg-main border-b border-gray-700 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <!-- Logo/Site Name -->
+            <a href="/" class="text-3xl font-extrabold flex items-center space-x-2">
+                <span class="tech-accent-color">Gadget</span><span class="text-white">Guru</span>
+                <span data-lucide="zap" class="w-6 h-6 tech-accent-color"></span>
+            </a>
+
+            <!-- Desktop Nav (Note: Links are hypothetical for a multi-page site) -->
+            <nav class="hidden md:flex space-x-8">
+                <a href="/" class="text-gray-300 hover:text-white hover:tech-accent-color transition duration-150">Home</a>
+                <a href="/services" class="text-gray-300 hover:text-white hover:tech-accent-color transition duration-150">Services</a>
+                <!-- Active Contact Link --><a href="C:\Users\Jon-Jon\OneDrive\Desktop\GadgetGuru\templates\contact.html" class="px-4 py-2 tech-accent-bg text-gray-900 rounded-full hover:bg-opacity-80 transition duration-150 font-medium">Contact Us</a>
+            </nav>
+
+            <!-- Mobile Menu Button (Hamburger) -->
+            <button id="mobile-menu-button" class="md:hidden p-2 rounded-md hover:bg-gray-700 focus:outline-none focus:tech-accent-ring focus:ring-2">
+                <span data-lucide="menu" class="w-6 h-6 text-gray-100"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu (Hidden by Default) -->
+    <div id="mobile-menu" class="hidden md:hidden fixed top-0 left-0 w-full h-full tech-bg-main bg-opacity-95 z-40 p-6">
+        <div class="flex justify-end">
+            <button id="mobile-menu-close" class="p-2 rounded-md hover:bg-gray-700 focus:outline-none focus:tech-accent-ring focus:ring-2">
+                <span data-lucide="x" class="w-6 h-6 text-gray-100"></span>
+            </button>
+        </div>
+        <nav class="flex flex-col space-y-4 mt-8 text-center text-xl">
+            <a href="/" class="text-gray-300 hover:tech-accent-color py-3 border-b border-gray-700">Home</a>
+            <a href="/services" class="text-gray-300 hover:tech-accent-color py-3 border-b border-gray-700">Services</a>
+            <a href="/templates/contact.html" class="mt-6 py-3 tech-accent-bg text-gray-900 rounded-lg font-bold">Contact Us</a>
+        </nav>
+    </div>
+
+    <main class="max-w-7xl mx-auto py-12 md:py-20 px-4 sm:px-6 lg:px-8">
+
+        <!-- CONTACT PAGE CONTENT -->
+        <section id="contact-content">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                
+                <!-- Contact Form (Retained original card style) -->
+                <div class="tech-bg-card p-8 rounded-2xl shadow-2xl">
+                    <h1 class="text-4xl font-extrabold text-white mb-4">Request a Free Diagnostic</h1>
+                    <p class="text-gray-400 mb-8">Fill out the form below to tell us about your device issue, and a technician will reach out shortly.</p>
+                    <form action="/submit_request" method="POST" class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-300 mb-2">Full Name</label>
+                            <input type="text" id="name" name="name" required class="w-full p-3 rounded-lg bg-gray-800 border border-gray-700 text-white focus:tech-accent-ring focus:ring-2 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-300 mb-2">Email Address</label>
+                            <input type="email" id="email" name="email" required class="w-full p-3 rounded-lg bg-gray-800 border border-gray-700 text-white focus:tech-accent-ring focus:ring-2 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label for="device" class="block text-sm font-medium text-gray-300 mb-2">Device Type (e.g., Dell XPS, Custom PC)</label>
+                            <input type="text" id="device" name="device" required class="w-full p-3 rounded-lg bg-gray-800 border border-gray-700 text-white focus:tech-accent-ring focus:ring-2 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label for="issue" class="block text-sm font-medium text-gray-300 mb-2">Describe the Issue</label>
+                            <textarea id="issue" name="issue" rows="4" required class="w-full p-3 rounded-lg bg-gray-800 border border-gray-700 text-white focus:tech-accent-ring focus:ring-2 focus:border-transparent"></textarea>
+                        </div>
+                        <button type="submit" class="w-full p-4 tech-accent-bg text-gray-900 font-bold rounded-lg shadow-lg hover:bg-opacity-80 transition duration-300">
+                            Submit Request
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Contact Info Cards (New Card Style) -->
+                <div>
+                    <h2 class="text-4xl font-bold text-white mb-8">Other Ways to Connect</h2>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        
+                        <!-- Card 1: Location -->
+                        <div class="tech-bg-card p-6 rounded-xl shadow-xl transition duration-300 border border-gray-700 neon-shadow-hover">
+                            <div class="flex items-start space-x-4">
+                                <span data-lucide="map-pin" class="w-8 h-8 tech-accent-color flex-shrink-0 mt-0.5"></span>
+                                <div>
+                                    <h3 class="text-xl font-semibold text-white mb-1">Location</h3>
+                                    <p class="text-gray-400 text-sm">101 Tech Center Drive, Suite 200<br>Silicon Valley, CA 95000</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 2: Email Us -->
+                        <div class="tech-bg-card p-6 rounded-xl shadow-xl transition duration-300 border border-gray-700 neon-shadow-hover">
+                            <div class="flex items-start space-x-4">
+                                <span data-lucide="mail" class="w-8 h-8 tech-accent-color flex-shrink-0 mt-0.5"></span>
+                                <div>
+                                    <h3 class="text-xl font-semibold text-white mb-1">Email Us</h3>
+                                    <p class="text-gray-400 text-sm">
+                                        <a href="Gmail:marjonclaro7@gmail.com" class="hover:underline hover:tech-accent-color transition">marjonclaro7@gmail.com</a>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 3: Call Us -->
+                        <div class="tech-bg-card p-6 rounded-xl shadow-xl transition duration-300 border border-gray-700 neon-shadow-hover">
+                            <div class="flex items-start space-x-4">
+                                <span data-lucide="phone" class="w-8 h-8 tech-accent-color flex-shrink-0 mt-0.5"></span>
+                                <div>
+                                    <h3 class="text-xl font-semibold text-white mb-1">Call Us</h3>
+                                    <p class="text-gray-400 text-sm">
+                                        <a href="tel:555-123-4567" class="hover:underline hover:tech-accent-color transition">(555) 123-4567</a>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 4: Business Hours -->
+                        <div class="tech-bg-card p-6 rounded-xl shadow-xl transition duration-300 border border-gray-700 neon-shadow-hover">
+                            <div class="flex items-start space-x-4">
+                                <span data-lucide="clock" class="w-8 h-8 tech-accent-color flex-shrink-0 mt-0.5"></span>
+                                <div>
+                                    <h3 class="text-xl font-semibold text-white mb-1">Business Hours</h3>
+                                    <p class="text-gray-400 text-sm">Mon - Fri: 9:00 AM - 6:00 PM<br>Saturday: 10:00 AM - 4:00 PM</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- END CONTACT PAGE CONTENT -->
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-20 tech-bg-main border-t border-gray-700 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-400">
+            <div class="text-xl font-extrabold mb-4">
+                <span class="tech-accent-color">Gadget</span><span class="text-white">Guru</span>
+            </div>
+            <p class="mb-6">&copy; 2024 Gadget Guru. All rights reserved. | Specializing in Laptop & PC Repair.</p>
+            
+            <!-- Social Icons (Placeholders) -->
+            <div class="flex justify-center space-x-6">
+                <a href="#" class="hover:tech-accent-color transition duration-150">
+                    <span data-lucide="instagram" class="w-6 h-6"></span>
+                </a>
+                <a href="#" class="hover:tech-accent-color transition duration-150">
+                    <span data-lucide="twitter" class="w-6 h-6"></span>
+                </a>
+                <a href="#" class="hover:tech-accent-color transition duration-150">
+                    <span data-lucide="mail" class="w-6 h-6"></span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Function to replace data-lucide attributes with SVG icons
+        lucide.createIcons();
+
+        // JavaScript for Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenuClose = document.getElementById('mobile-menu-close');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileMenuClose.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+        });
+
+        // Close menu when a link is clicked
+        mobileMenuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>

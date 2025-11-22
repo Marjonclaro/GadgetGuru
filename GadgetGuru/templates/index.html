@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gadget Guru | Expert Laptop & Computer Repair</title>
+    <!-- Load Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Lucide Icons --><script type="module" src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* INSTRUCTION: To use a custom background image from another folder, replace 'none' with a relative URL. */
+        /* Example if your image is in 'assets/img/background.jpg': url('./assets/img/background.jpg') */
+        /* If using a dark background image, ensure the text remains visible (it's currently white). */
+        :root {
+            --custom-bg-url: url('/static/geminigga.png'); /* UPDATED: Use relative path for Flask */
+            --neon-accent: #00F0FF; /* Neon Greenish-Blue */
+            --dark-bg: #0A0A0A; /* Deep Black */
+            --card-bg: #1A1A1A; /* Slightly lighter dark grey for cards */
+            --section-bg: #2C2C2C; /* Even lighter dark grey for sections like "Our Process" */
+        }
+        
+        body {
+            /* Apply the custom background image properties from the variable */
+            /* Ensure 'geminigga.png' is in the 'static' folder for this to work */
+            background-image: var(--custom-bg-url); 
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Keeps background static on scroll */
+            /* Ensures solid dark color if no image is present */
+            background-color: var(--dark-bg); 
+        }
+
+        .tech-bg-main {
+            background-color: var(--dark-bg);
+        }
+        .tech-bg-card {
+            background-color: var(--card-bg);
+        }
+        .tech-bg-section {
+            background-color: var(--section-bg);
+        }
+
+        .tech-accent-color {
+            color: var(--neon-accent);
+        }
+        .tech-accent-bg {
+            background-color: var(--neon-accent);
+        }
+        .tech-accent-border {
+            border-color: var(--neon-accent);
+        }
+        .tech-accent-ring {
+            --tw-ring-color: var(--neon-accent);
+        }
+
+        /* Custom styles for card hover effect */
+        .tech-card {
+            border: 1px solid #30363d; /* Default border color */
+            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+        }
+        .tech-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px rgba(0, 240, 255, 0.2); /* Neon glow effect on hover */
+            border-color: var(--neon-accent); /* Neon border on hover */
+        }
+
+        /* Custom scroll behavior for navigation */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="text-gray-100 font-sans">
+
+    <!-- Header & Navigation --><header class="sticky top-0 z-50 bg-opacity-95 backdrop-blur-md tech-bg-main border-b border-gray-700 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <!-- Logo/Site Name --><a href="/" class="text-3xl font-extrabold flex items-center space-x-2">
+                <span class="tech-accent-color">Gadget</span><span class="text-white">Guru</span>
+                <span data-lucide="zap" class="w-6 h-6 tech-accent-color"></span>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex space-x-8">
+                <a href="/services" class="text-gray-300 hover:text-white hover:tech-accent-color transition duration-150">Services</a>
+                <!-- LINK UPDATED to ourprocess.html -->
+                <a href="/process" class="text-gray-300 hover:text-white hover:tech-accent-color transition duration-150">Our Process</a>
+                <a href="/why_us" class="text-gray-300 hover:text-white hover:tech-accent-color transition duration-150">Why Choose Us</a>
+                <a href="/contact" class="px-4 py-2 tech-accent-bg text-gray-900 rounded-full hover:bg-opacity-80 transition duration-150 font-medium">Contact Us</a>
+            </nav>
+
+            <!-- Mobile Menu Button (Hamburger) --><button id="mobile-menu-button" class="md:hidden p-2 rounded-md hover:bg-gray-700 focus:outline-none focus:tech-accent-ring focus:ring-2">
+                <span data-lucide="menu" class="w-6 h-6 text-gray-100"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu (Hidden by Default) --><div id="mobile-menu" class="hidden md:hidden fixed top-0 left-0 w-full h-full tech-bg-main bg-opacity-95 z-40 p-6">
+        <div class="flex justify-end">
+            <button id="mobile-menu-close" class="p-2 rounded-md hover:bg-gray-700 focus:outline-none focus:tech-accent-ring focus:ring-2">
+                <span data-lucide="x" class="w-6 h-6 text-gray-100"></span>
+            </button>
+        </div>
+        <nav class="flex flex-col space-y-4 mt-8 text-center text-xl">
+            <a href="/services" class="text-gray-300 hover:text-white hover:tech-accent-color py-3 border-b border-gray-700">Services</a>
+            <!-- LINK UPDATED to ourprocess.html -->
+            <a href="/process" class="text-gray-300 hover:text-white hover:tech-accent-color py-3 border-b border-gray-700">Our Process</a>
+            <a href="/why_us" class="text-gray-300 hover:text-white hover:tech-accent-color py-3 border-b border-gray-700">Why Choose Us</a>
+            <a href="/contact" class="mt-6 py-3 tech-accent-bg text-gray-900 rounded-lg hover:bg-opacity-80 font-bold">Contact Us</a>
+        </nav>
+    </div>
+
+    <main class="max-w-7xl mx-auto">
+
+        <!-- 1. Hero Section --><section id="hero" class="py-20 md:py-32 px-4 text-center">
+            <div class="max-w-4xl mx-auto">
+                <h1 class="text-5xl sm:text-7xl font-extrabold leading-tight tracking-tighter mb-6">
+                    Digital Devices Failing? We <span class="tech-accent-color">Fix</span> Them.
+                </h1>
+                <p class="text-xl text-gray-400 mb-10 max-w-2xl mx-auto">
+                    Expert diagnostics and precision repair for laptops, desktops, and all complex electronics. Guaranteed results, fast turnaround.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-6">
+                    <a href="/contact" class="px-8 py-3 tech-accent-bg text-gray-900 font-bold text-lg rounded-xl shadow-lg hover:bg-opacity-80 transition duration-300 transform hover:scale-105">
+                        Get a Free Diagnostic
+                    </a>
+                    <a href="#services" class="px-8 py-3 border-2 border-gray-700 text-gray-300 font-bold text-lg rounded-xl hover:bg-gray-800 hover:border-white transition duration-300">
+                        See Our Services
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Services Section --><section id="services" class="py-16 px-4">
+            <h2 class="text-4xl font-bold text-center mb-4">Our <span class="tech-accent-color">Core</span> Services</h2>
+            <p class="text-lg text-gray-400 text-center mb-12">Handling everything from cracked screens to complex motherboard component repair.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Service 1: Screen & Hardware Fix --><div class="tech-card tech-bg-card p-6 rounded-xl text-center">
+                    <span data-lucide="monitor-dot" class="w-12 h-12 tech-accent-color mx-auto mb-4"></span>
+                    <h3 class="text-xl font-semibold mb-3 text-white">Screen & Display Repair</h3>
+                    <p class="text-gray-400">Rapid replacement for cracked laptop screens, faulty backlights, and display cable issues on all major brands.</p>
+                </div>
+
+                <!-- Service 2: Data Recovery & Backup --><div class="tech-card tech-bg-card p-6 rounded-xl text-center">
+                    <span data-lucide="database" class="w-12 h-12 tech-accent-color mx-auto mb-4"></span>
+                    <h3 class="text-xl font-semibold mb-3 text-white">Data Recovery & Storage</h3>
+                    <p class="text-gray-400">Retrieval of lost files from corrupted drives (HDD/SSD) and secure migration to new storage solutions.</p>
+                </div>
+
+                <!-- Service 3: Performance & Optimization --><div class="tech-card tech-bg-card p-6 rounded-xl text-center">
+                    <span data-lucide="gauge" class="w-12 h-12 tech-accent-color mx-auto mb-4"></span>
+                    <h3 class="text-xl font-semibold mb-3 text-white">Performance Optimization</h3>
+                    <p class="text-gray-400">Speed up slow computers with RAM/SSD upgrades, thermal management, and comprehensive system cleaning.</p>
+                </div>
+
+                <!-- Service 4: Software & Virus Removal --><div class="tech-card tech-bg-card p-6 rounded-xl text-center">
+                    <span data-lucide="shield-check" class="w-12 h-12 tech-accent-color mx-auto mb-4"></span>
+                    <h3 class="text-xl font-semibold mb-3 text-white">Virus & Malware Removal</h3>
+                    <p class="text-gray-400">Deep-level threat removal, operating system reinstallations, and security hardening to protect your data.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- NOTE: Section 3 (Our Process) was removed from the homepage and is now in ourprocess.html -->
+
+        <!-- 4. Why Choose Us --><section id="why-us" class="py-16 px-4">
+            <h2 class="text-4xl font-bold text-center mb-4">Why Trust <span class="tech-accent-color">Gadget Guru</span>?</h2>
+            <p class="text-lg text-gray-400 text-center mb-12">Commitment to quality, speed, and customer satisfaction.</p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+                
+                <div class="p-6 tech-card tech-bg-card rounded-xl">
+                    <span data-lucide="award" class="w-8 h-8 tech-accent-color mb-3"></span>
+                    <h4 class="text-xl font-semibold mb-2">Certified Technicians</h4>
+                    <p class="text-gray-400">Our team holds industry-recognized certifications and years of experience diagnosing complex hardware failures.</p>
+                </div>
+                
+                <div class="p-6 tech-card tech-bg-card rounded-xl">
+                    <span data-lucide="fast-forward" class="w-8 h-8 tech-accent-color mb-3"></span>
+                    <h4 class="text-xl font-semibold mb-2">Fast, Reliable Turnaround</h4>
+                    <p class="text-gray-400">We prioritize getting your device back in your hands quickly, without compromising the quality of the fix.</p>
+                </div>
+
+                <div class="p-6 tech-card tech-bg-card rounded-xl">
+                    <span data-lucide="shield-half" class="w-8 h-8 tech-accent-color mb-3"></span>
+                    <h4 class="text-xl font-semibold mb-2">90-Day Repair Guarantee</h4>
+                    <p class="text-gray-400">Every repair is backed by our full 90-day warranty, ensuring peace of mind long after you leave.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Contact CTA Section --><section id="contact" class="py-16 px-4 text-center">
+            <div class="tech-accent-bg p-12 rounded-2xl shadow-2xl">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Ready to Fix Your Device?</h2>
+                <p class="text-xl text-gray-800 mb-8">Stop struggling with slow or broken tech. Get your free, non-obligation diagnostic today.</p>
+                <form action="/contact" method="GET" class="max-w-md mx-auto space-y-4">
+                    <input type="email" placeholder="Your Email Address" required class="w-full p-4 rounded-lg focus:tech-accent-ring focus:ring-2 focus:border-white text-gray-900 border-0">
+                    <button type="submit" class="w-full p-4 tech-bg-main text-white font-bold rounded-lg hover:bg-opacity-90 transition duration-300">
+                        Request Diagnostic & Quote
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer --><footer class="mt-20 tech-bg-main border-t border-gray-700 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-400">
+            <div class="text-xl font-extrabold mb-4">
+                <span class="tech-accent-color">Gadget</span><span class="text-white">Guru</span>
+            </div>
+            <p class="mb-6">&copy; 2024 Gadget Guru. All rights reserved. | Specializing in Laptop & PC Repair.</p>
+            
+            <!-- Social Icons (Placeholders) --><div class="flex justify-center space-x-6">
+                <a href="#" class="hover:tech-accent-color transition duration-150">
+                    <span data-lucide="instagram" class="w-6 h-6"></span>
+                </a>
+                <a href="#" class="hover:tech-accent-color transition duration-150">
+                    <span data-lucide="twitter" class="w-6 h-6"></span>
+                </a>
+                <a href="#" class="hover:tech-accent-color transition duration-150">
+                    <span data-lucide="mail" class="w-6 h-6"></span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Function to replace data-lucide attributes with SVG icons
+        lucide.createIcons();
+
+        // JavaScript for Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenuClose = document.getElementById('mobile-menu-close');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileMenuClose.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+        });
+
+        // Close menu when a link is clicked
+        mobileMenuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+    </script>
+</body>
+</html>

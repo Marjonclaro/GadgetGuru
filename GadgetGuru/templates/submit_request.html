@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request Received! | Gadget Guru</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script type="module" src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --custom-bg-url: url('{{ url_for('static', filename='geminigga.png') }}'); 
+            --neon-accent: #00F0FF; /* Neon Greenish-Blue */
+            --dark-bg: #0A0A0A; /* Deep Black */
+            --card-bg: #1A1A1A; /* Darker Card Background */
+        }
+        
+        body {
+            /* Apply the custom background image properties from the variable */
+            background-image: var(--custom-bg-url);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-color: var(--dark-bg); 
+            min-height: 100vh;
+        }
+
+        .tech-bg-main { background-color: var(--dark-bg); }
+        .tech-bg-card { background-color: var(--card-bg); }
+        .tech-accent-color { color: var(--neon-accent); }
+        .tech-accent-bg { background-color: var(--neon-accent); }
+        .tech-accent-ring { --tw-ring-color: var(--neon-accent); }
+    </style>
+</head>
+<body class="text-gray-100 font-sans flex items-center justify-center">
+
+    <main class="max-w-4xl mx-auto py-20 px-4 sm:px-6 lg:px-8">
+        <div class="tech-bg-card p-10 md:p-16 rounded-2xl shadow-2xl text-center border border-gray-700">
+            
+            <div class="flex justify-center mb-6">
+                <span data-lucide="check-circle" class="w-16 h-16 tech-accent-color"></span>
+            </div>
+
+            <h1 class="text-5xl font-extrabold text-white mb-4">Request Sent!</h1>
+            
+            <p class="text-gray-400 text-xl mb-8">
+                Thank you for reaching out to Gadget Guru. Your diagnostic request has been successfully submitted and logged.
+            </p>
+
+            <div class="bg-gray-800 p-6 rounded-xl mb-10 text-left">
+                <h2 class="text-2xl font-semibold tech-accent-color mb-3">What Happens Next?</h2>
+                <ul class="text-gray-300 space-y-3">
+                    <li class="flex items-start space-x-3">
+                        <span data-lucide="mail" class="w-5 h-5 flex-shrink-0 mt-1 tech-accent-color"></span>
+                        <p>Our technician will review your device details and issue description.</p>
+                    </li>
+                    <li class="flex items-start space-x-3">
+                        <span data-lucide="phone" class="w-5 h-5 flex-shrink-0 mt-1 tech-accent-color"></span>
+                        <p>We will contact you via **email** or **phone** within **4 business hours** to provide a preliminary assessment and discuss drop-off/mailing options.</p>
+                    </li>
+                    <li class="flex items-start space-x-3">
+                        <span data-lucide="clock" class="w-5 h-5 flex-shrink-0 mt-1 tech-accent-color"></span>
+                        <p>Keep an eye on your inbox (and spam folder) for our follow-up.</p>
+                    </li>
+                </ul>
+            </div>
+            
+            <a href="/" class="px-6 py-3 tech-accent-bg text-gray-900 font-bold rounded-lg shadow-lg hover:bg-opacity-80 transition duration-300 inline-flex items-center space-x-2">
+                <span data-lucide="home" class="w-5 h-5"></span>
+                <span>Return to Home</span>
+            </a>
+        </div>
+    </main>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
